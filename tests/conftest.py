@@ -14,7 +14,7 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
-from complyee_agent_guard import create_guard
+from courtzide_agent_guard import create_guard
 
 WORKSPACE = "https://acme.agent-cr.com"
 GATEWAY = f"{WORKSPACE}/api/public/v1/gateway"

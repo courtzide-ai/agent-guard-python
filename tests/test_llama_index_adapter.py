@@ -15,8 +15,8 @@ from llama_index.core.tools import FunctionTool, QueryEngineTool, RetrieverTool,
 from llama_index.core.tools.calling import acall_tool, call_tool  # noqa: E402
 from llama_index.core.workflow import Context  # noqa: E402
 
-from complyee_agent_guard import ActionRefused, ApprovalPending, tool_call_payload_hash  # noqa: E402
-from complyee_agent_guard.llama_index import GuardedLlamaTool, current_grant  # noqa: E402
+from courtzide_agent_guard import ActionRefused, ApprovalPending, tool_call_payload_hash  # noqa: E402
+from courtzide_agent_guard.llama_index import GuardedLlamaTool, current_grant  # noqa: E402
 
 from conftest import APPROVAL_ID, make_guard  # noqa: E402
 
@@ -343,7 +343,7 @@ def test_function_agent_reads_why_a_step_did_not_run(acr, effect, phrase):
 
 
 def test_package_imports_without_llama_index_needed_for_the_core():
-    import complyee_agent_guard
+    import courtzide_agent_guard
 
-    assert "llama_index" not in complyee_agent_guard.__all__
+    assert "llama_index" not in courtzide_agent_guard.__all__
     assert MockLLM  # the optional extra is installed in this environment

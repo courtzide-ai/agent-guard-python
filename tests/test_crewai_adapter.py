@@ -9,9 +9,9 @@ crewai_tools = pytest.importorskip("crewai.tools")
 from crewai.tools import BaseTool, tool  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
-from complyee_agent_guard import ActionRefused, ApprovalPending, tool_call_payload_hash  # noqa: E402
-from complyee_agent_guard import crewai as adapter  # noqa: E402
-from complyee_agent_guard.crewai import GuardedCrewAITool, current_grant  # noqa: E402
+from courtzide_agent_guard import ActionRefused, ApprovalPending, tool_call_payload_hash  # noqa: E402
+from courtzide_agent_guard import crewai as adapter  # noqa: E402
+from courtzide_agent_guard.crewai import GuardedCrewAITool, current_grant  # noqa: E402
 
 from conftest import APPROVAL_ID, make_guard  # noqa: E402
 

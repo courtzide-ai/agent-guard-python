@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from complyee_agent_guard import (
+from courtzide_agent_guard import (
     ActionRefused,
     ApprovalPending,
     GrantInvalid,

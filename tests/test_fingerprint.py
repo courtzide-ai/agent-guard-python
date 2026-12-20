@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from complyee_agent_guard import canonical_tool_call, tool_call_payload_hash
+from courtzide_agent_guard import canonical_tool_call, tool_call_payload_hash
 
 VECTORS = json.loads(
     (Path(__file__).parent / "fixtures/conformance-vectors.json").read_text("utf-8")

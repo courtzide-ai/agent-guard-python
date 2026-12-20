@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from complyee_agent_guard.jwt_verify import ExpectedGrant, TokenRejected, parse_token, verify_grant_token
+from courtzide_agent_guard.jwt_verify import ExpectedGrant, TokenRejected, parse_token, verify_grant_token
 
 FIX = json.loads((Path(__file__).parent / "fixtures/grant.json").read_text("utf-8"))
 ISSUED = datetime.fromisoformat(FIX["issuedAt"].replace("Z", "+00:00")).timestamp()
