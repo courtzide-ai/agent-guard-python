@@ -1,6 +1,6 @@
 # Security policy
 
-`complyee-agent-guard` sits in front of tools that act on real systems, so we
+`courtzide-agent-guard` sits in front of tools that act on real systems, so we
 treat any way to make a tool run without a valid grant as a security issue.
 
 ## Reporting a vulnerability

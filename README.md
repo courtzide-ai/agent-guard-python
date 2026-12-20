@@ -1,4 +1,4 @@
-# complyee-agent-guard
+# courtzide-agent-guard
 
 A customer-run companion that puts an Agent Control Room grant check in front of
 any Python agent tool — LangGraph, CrewAI, LlamaIndex, LangChain or plain functions. It does
@@ -11,7 +11,7 @@ The optional CrewAI adapter needs `crewai` 1.0 or later and the optional LlamaIn
 adapter needs `llama-index-core` 0.14.22 or later (both Python 3.10 or later).
 
 ```bash
-pip install complyee-agent-guard
+pip install courtzide-agent-guard
 ```
 
 [Agent Control Room](https://agent-cr.com) is the decision point; this package is
@@ -23,7 +23,7 @@ the enforcement point that runs inside your agent process. See
 
 ```python
 import os
-from complyee_agent_guard import create_guard, ApprovalPending, ActionRefused, VerifiedGrant
+from courtzide_agent_guard import create_guard, ApprovalPending, ActionRefused, VerifiedGrant
 
 guard = create_guard(
     workspace_url="https://acme.agent-cr.com",  # your workspace address (also the JWT audience)
@@ -54,7 +54,7 @@ override the guard's approval settings for one tool.
 ## CrewAI
 
 ```bash
-pip install "complyee-agent-guard[crewai]"
+pip install "courtzide-agent-guard[crewai]"
 ```
 
 Wrap any CrewAI tool — a `BaseTool` subclass, a `crewai_tools` tool or a function
@@ -63,7 +63,7 @@ made with CrewAI's `@tool` — and give the wrapped tool to your agent:
 ```python
 from crewai import Agent
 from crewai.tools import tool
-from complyee_agent_guard.crewai import GuardedCrewAITool, current_grant
+from courtzide_agent_guard.crewai import GuardedCrewAITool, current_grant
 
 @tool("issue_refund")
 def issue_refund(refund_request_id: str, payment_id: str, amount: float) -> str:
@@ -115,7 +115,7 @@ outside a crew and want the exceptions below instead.
 ## LlamaIndex
 
 ```bash
-pip install "complyee-agent-guard[llama-index]"
+pip install "courtzide-agent-guard[llama-index]"
 ```
 
 Wrap any LlamaIndex tool — a `QueryEngineTool` or `RetrieverTool` over your own
@@ -125,7 +125,7 @@ your agent. The same wrapper governs reading knowledge and taking actions:
 ```python
 from llama_index.core.agent.workflow import FunctionAgent
 from llama_index.core.tools import FunctionTool, QueryEngineTool
-from complyee_agent_guard.llama_index import GuardedLlamaTool, current_grant
+from courtzide_agent_guard.llama_index import GuardedLlamaTool, current_grant
 
 finance_docs = GuardedLlamaTool(
     tool=QueryEngineTool.from_defaults(
@@ -233,9 +233,9 @@ pip install -e ".[dev,llama-index]" && pytest        # includes the LlamaIndex a
 
 `tests/fixtures/grant.json` and `tests/fixtures/conformance-vectors.json` are
 generated from Agent Control Room's own code and are shared with the TypeScript
-companion ([complyee/mcp-guard](https://github.com/complyee/mcp-guard)), so all
+companion ([courtzide-ai/mcp-guard](https://github.com/courtzide-ai/mcp-guard)), so all
 three hash and verify identically. Do not edit them by hand.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE). Copyright Complyee AB.
+Apache License 2.0 — see [LICENSE](LICENSE). Copyright Courtzide AB.

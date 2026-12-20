@@ -3,13 +3,13 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "complyee-agent-guard"
-version = "0.3.1"
+name = "courtzide-agent-guard"
+version = "0.4.0"
 description = "Run agent tools only on a verified Agent Control Room grant (LangGraph, CrewAI, LlamaIndex, LangChain and plain Python)."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "Complyee AB" }]
+authors = [{ name = "Courtzide AB" }]
 requires-python = ">=3.9"
 keywords = [
   "ai-agents",
@@ -27,7 +27,7 @@ keywords = [
   "authorization",
   "jwt",
   "agent-control-room",
-  "complyee"
+  "courtzide"
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -42,9 +42,9 @@ dependencies = ["httpx>=0.25", "cryptography>=41"]
 
 [project.urls]
 Homepage = "https://agent-cr.com/plugins"
-Repository = "https://github.com/complyee/agent-guard-python"
-Issues = "https://github.com/complyee/agent-guard-python/issues"
-Changelog = "https://github.com/complyee/agent-guard-python/blob/main/CHANGELOG.md"
+Repository = "https://github.com/courtzide-ai/agent-guard-python"
+Issues = "https://github.com/courtzide-ai/agent-guard-python/issues"
+Changelog = "https://github.com/courtzide-ai/agent-guard-python/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 crewai = ["crewai>=1.0"]
@@ -55,7 +55,7 @@ dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21"]
 include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/complyee_agent_guard"]
+packages = ["src/courtzide_agent_guard"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
